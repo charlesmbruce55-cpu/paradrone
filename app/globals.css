@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: 'Inter', system-ui, sans-serif;
+  --font-space-grotesk: 'Space Grotesk', system-ui, sans-serif;
+  --font-montserrat: 'Montserrat', system-ui, sans-serif;
+  --brand: #2D5C42;
+  --brand-dark: #1A3B29;
+  --brand-light: #3D7A58;
+  --brand-pale: #EBF5EF;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #f8faf9; }
+::-webkit-scrollbar-thumb { background: #a3c4b0; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--brand); }
+
+/* Selection */
+::selection { background: rgba(45,92,66,0.15); color: #0f172a; }
+
+/* ─── Utilities ─── */
+@layer utilities {
+
+  /* Cards */
+  .card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .card-muted {
+    background: #f8faf9;
+    border: 1px solid #e2e8f0;
+  }
+
+  /* Glass */
+  .glass {
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(45,92,66,0.12);
+  }
+
+  /* Brand gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, #1A3B29 0%, #2D5C42 55%, #3D7A58 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Emergency red gradient text */
+  .gradient-text-emergency {
+    background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Card hover */
+  .card-hover {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(45,92,66,0.12);
+    border-color: #a3c4b0;
+  }
+
+  /* No scrollbar */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+/* Grid / dot backgrounds */
+.section-grid {
+  background-image:
+    linear-gradient(rgba(15,36,25,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15,36,25,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.dot-grid {
+  background-image: radial-gradient(rgba(15,36,25,0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Orb helper */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+/* Scroll progress bar */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #1A3B29, #2D5C42, #3D7A58);
+  z-index: 9999;
+  transform-origin: left;
+}
+
+/* Section divider */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d1e7da, transparent);
+}
+
+/* Brand pill badge */
+.brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--brand-pale);
+  border: 1px solid #c6dfd0;
+  color: var(--brand);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
